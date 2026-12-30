@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF7F0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>2026 年度聊天手账</title>
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/motion.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Gate / Loading / Error screen when no valid hash is open yet -->
+  <main id="gate-view" class="gate-view">
+    <div class="gate-card">
+      <div class="stamp-pill">ARCHIVE · 2026</div>
+      <h1 class="serif gate-title">年度聊天手账</h1>
+      <p id="gate-status" class="gate-sub">正在核对专属封缄密钥…</p>
+      <form id="gate-form" class="gate-form hidden">
+        <label class="gate-label" for="code-input">输入专属邀请码（格式：标识.密钥）或粘贴完整链接</label>
+        <input id="code-input" class="gate-input" type="text" autocomplete="off" placeholder="粘贴专属链接或邀请码" />
+        <button class="btn-primary" type="submit">启封阅读</button>
+      </form>
+      <p id="gate-error" class="gate-error hidden"></p>
+    </div>
+  </main>
+
+  <!-- Fullscreen mobile story deck -->
+  <div id="deck-shell" class="deck-shell hidden">
+    <header class="top-hud">
+      <div id="progress-bars" class="progress-bars" role="tablist" aria-label="章节进度"></div>
+      <div class="hud-meta">
+        <span id="hud-chapter" class="hud-chapter">01 / 12</span>
+        <div class="hud-right">
+          <span id="hud-pair" class="hud-pair">2026 ARCHIVE</span>
+          <button id="bgm-toggle" class="bgm-btn" type="button" aria-label="播放背景音乐"></button>
+        </div>
+      </div>
+    </header>
+
+    <div id="deck-stage" class="deck-stage" aria-live="polite"></div>
+
+    <div id="swipe-hint" class="swipe-hint" aria-hidden="true">
+      <span>上滑翻页</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Poster preview sheet for mobile long-press save -->
+  <div id="poster-modal" class="poster-modal hidden" role="dialog" aria-modal="true">
+    <div class="poster-sheet">
+      <div class="poster-sheet-head">
+        <span class="serif">2026 专属纪念海报</span>
+        <button id="poster-close" class="icon-close" type="button" aria-label="关闭">✕</button>
+      </div>
+      <p class="poster-tip">长按下方海报保存到相册，也可点击按钮下载</p>
+      <div class="poster-img-wrap">
+        <img id="poster-preview-img" alt="2026 年度聊天纪念海报" />
+      </div>
+      <a id="poster-download-btn" class="btn-primary" download="2026年度聊天纪念海报.png">保存原图 PNG</a>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
